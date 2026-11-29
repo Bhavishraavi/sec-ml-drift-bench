@@ -4,6 +4,10 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![Tests](https://img.shields.io/badge/tests-8%20passed-brightgreen.svg)
 
+<p align="center">
+  <img src="assets/hero_banner.png" alt="Security ML Robustness & Drift Benchmark" width="100%" />
+</p>
+
 Adversarial evasion, covariate drift, probability calibration, and CI/CD deployment-gate evaluation suite for **malicious URL / phishing threat-detection classifiers**.
 
 Compares a standard **baseline** classifier against an **adversarial-hardened** classifier (homoglyph folding, URL percent-decoding, de-leeting, trusted root-domain grounding, and balanced adversarial augmentation) across clean, covariate-drifted, and evasion-perturbed splits.
@@ -12,20 +16,13 @@ Compares a standard **baseline** classifier against an **adversarial-hardened** 
 
 ## Evaluation Pipeline
 
-```mermaid
-flowchart LR
-    DS[URL Dataset Generator<br/>train · clean_test · drift_test] --> ADV[Adversarial Evasion Perturbations<br/>Homoglyphs · Subdomain Padding · Leet/%2e]
-    DS --> FEAT[Lexical + Char 3-gram Vectorizer]
-    ADV --> FEAT
-    FEAT --> CLF[Baseline vs. Adversarial-Hardened<br/>L2 Logistic Regression]
-    CLF --> STAT[Metrics & Statistical Tests<br/>Recall · FPR · ROC-AUC · ECE · Bootstrap CIs · McNemar]
-    DS --> DRIFT[Drift Monitors<br/>PSI & Two-Sample KS Test]
-    STAT --> GATE[CI/CD Deployment Gate<br/>min_recall · max_fpr · min_auc · max_ece]
-```
+![Security ML Robustness & Covariate Drift Pipeline](assets/architecture.png)
 
 ---
 
 ## Observed Benchmark Results
+
+![Baseline vs. Adversarial-Hardened Threat Classifier Under Drift & Evasion](assets/drift_benchmark_chart.png)
 
 Executed via `sec-ml-bench run --min-recall 0.90 --max-fpr 0.05 --min-auc 0.92 --enforce-hardened-gate`:
 
