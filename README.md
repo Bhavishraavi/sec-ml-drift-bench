@@ -5,7 +5,7 @@
 ![Tests](https://img.shields.io/badge/tests-8%20passed-brightgreen.svg)
 
 <p align="center">
-  <img src="assets/hero_banner.png" alt="Security ML Robustness & Drift Benchmark" width="100%" />
+  <img src="assets/banner.png" alt="Security ML Robustness & Drift Benchmark" width="100%" />
 </p>
 
 Adversarial evasion, covariate drift, probability calibration, and CI/CD deployment-gate evaluation suite for **malicious URL / phishing threat-detection classifiers**.
